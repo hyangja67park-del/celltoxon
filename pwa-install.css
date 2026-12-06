@@ -1,0 +1,370 @@
+/* ==========================================================================
+   홈 화면에 앱으로 추가 — 셀톡스온
+   색은 앱 안에서 쓰는 값 그대로:  먹색 #191D1A · 연두 #F3F6EF · 초록 #1E9A4B · 주황 #E9831E
+   화면에만 보이고, 앱 화면(구조·디자인)은 건드리지 않습니다.
+   ========================================================================== */
+
+/* ── 상단 안내 막대 ────────────────────────────────────────────────────── */
+.install-bar {
+  display: flex;
+  align-items: stretch;
+  margin: 10px 0 2px;
+  border-radius: 16px;
+  background: #191D1A;
+  box-shadow: 0 10px 24px -18px rgba(25, 29, 26, .85);
+  overflow: hidden;
+  animation: pwaDrop .22s ease-out;
+}
+.install-bar[hidden] { display: none !important; }
+
+@keyframes pwaDrop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.install-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 0;
+  background: transparent;
+  color: #F4F6F2;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.install-main:active { background: rgba(255, 255, 255, .07); }
+.install-main:focus-visible { outline: 2px solid #F4A452; outline-offset: -3px; }
+
+.install-ico {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(244, 164, 82, .16);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.install-copy { flex: 1; min-width: 0; display: block; }
+.install-copy b {
+  display: block;
+  font-family: var(--display, "Do Hyeon", sans-serif);
+  font-size: 17.5px;
+  font-weight: 400;
+  letter-spacing: .2px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.install-copy span {
+  display: block;
+  margin-top: 1px;
+  font-size: 13.5px;
+  color: #A9B3AB;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.install-cta {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #E9831E;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.install-x {
+  flex: 0 0 auto;
+  width: 40px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, .1);
+  background: transparent;
+  color: #8E9A91;
+  font-size: 14px;
+  cursor: pointer;
+}
+.install-x:hover { color: #FFFFFF; background: rgba(255, 255, 255, .06); }
+.install-x:focus-visible { outline: 2px solid #F4A452; outline-offset: -3px; }
+
+@media (max-width: 380px) {
+  .install-copy span { display: none; }
+  .install-cta { padding: 8px 11px; font-size: 14.5px; }
+}
+
+/* ── 안내 창(모달) ─────────────────────────────────────────────────────── */
+body.pwa-modal-open { overflow: hidden; }
+
+.pwa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.pwa-modal[hidden] { display: none !important; }
+
+.pwa-modal-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 13, .66);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.pwa-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: 88vh;
+  overflow: auto;
+  padding: 22px 18px 16px;
+  border-radius: 20px;
+  border: 1px solid #D7E0D2;
+  background: #FFFFFF;
+  color: #1C2620;
+  box-shadow: 0 30px 70px -30px rgba(12, 16, 13, .6);
+  animation: pwaPop .18s ease-out;
+}
+
+@keyframes pwaPop {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pwa-modal-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #5B685F;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pwa-modal-x:hover { background: #E8EEE3; color: #1C2620; }
+
+.pwa-modal-kicker {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  color: #E9831E;
+}
+.pwa-modal-title {
+  margin: 0 0 14px;
+  padding-right: 30px;
+  font-family: var(--display, "Do Hyeon", sans-serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #1C2620;
+}
+
+/* 한국어는 단어 중간에서 줄바꿈되지 않게 */
+.pwa-modal-title, .pwa-big, .pwa-done, .pwa-steps li, .pwa-modal-note {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 카카오톡처럼 '먼저 이것부터' 큰 글씨로 알려야 하는 안내 */
+.pwa-big {
+  margin: 0 0 14px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 2px solid #E9831E;
+  background: #FCEBD8;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #7A3F07;
+}
+.pwa-big .pwa-kbd, .pwa-big .k {
+  background: #FFFFFF;
+  border-color: #E9831E;
+  color: #7A3F07;
+}
+.pwa-big small { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: #8A5A22; }
+
+/* 설치 후 안내 — 큰 글씨 한 줄 */
+.pwa-done {
+  margin: 0 0 6px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: #DDF1E3;
+  border: 1px solid #1E9A4B;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #125A2D;
+}
+
+.pwa-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pwa;
+}
+.pwa-steps li {
+  counter-increment: pwa;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-top: 1px solid #E8EEE3;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: #2C3A31;
+}
+.pwa-steps li:first-child { border-top: 0; }
+.pwa-steps b { color: #125A2D; }
+
+.pwa-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #1E9A4B;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.pwa-num::before { content: counter(pwa); }
+
+.pwa-kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 7px;
+  margin: 0 1px;
+  border-radius: 7px;
+  border: 1px solid #C9D5C4;
+  background: #F3F6EF;
+  color: #1C2620;
+  font-size: .95em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pwa-modal-note {
+  margin: 14px 0 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #F3F6EF;
+  border: 1px solid #E1E8DC;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #4B584F;
+}
+.pwa-modal-note[hidden] { display: none !important; }
+
+.pwa-modal-ok {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 13px;
+  background: #1E9A4B;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pwa-modal-ok:active { transform: translateY(1px); }
+.pwa-modal-ok:focus-visible { outline: 3px solid #E9831E; outline-offset: 2px; }
+.pwa-modal-x:focus-visible { outline: 2px solid #1E9A4B; outline-offset: -3px; }
+
+/* ── 짧은 알림 ─────────────────────────────────────────────────────────── */
+.pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 310;
+  max-width: min(92vw, 430px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #191D1A;
+  color: #F4F6F2;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.pwa-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 설치된 앱으로 열었을 때: 위쪽 여백만 살짝 ─────────────────────────── */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top, 0px); }
+}
+
+/* ── 어두운 화면(다크 모드) ────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pwa-modal-card {
+    background: #1A211C;
+    border-color: #2E3931;
+    color: #E6EDE7;
+  }
+  :root:not([data-theme="light"]) .pwa-modal-title { color: #E6EDE7; }
+  :root:not([data-theme="light"]) .pwa-modal-x { color: #9AA89E; }
+  :root:not([data-theme="light"]) .pwa-modal-x:hover { background: #232C26; color: #E6EDE7; }
+  :root:not([data-theme="light"]) .pwa-steps li { border-top-color: #2E3931; color: #D2DCD4; }
+  :root:not([data-theme="light"]) .pwa-steps b { color: #6FD896; }
+  :root:not([data-theme="light"]) .pwa-big {
+    background: #3A2A19;
+    border-color: #F4A452;
+    color: #FFD9AE;
+  }
+  :root:not([data-theme="light"]) .pwa-big .pwa-kbd,
+  :root:not([data-theme="light"]) .pwa-big .k {
+    background: #232C26;
+    border-color: #F4A452;
+    color: #FFD9AE;
+  }
+  :root:not([data-theme="light"]) .pwa-big small { color: #E8C49A; }
+  :root:not([data-theme="light"]) .pwa-done {
+    background: #1D3526;
+    border-color: #46C474;
+    color: #B8F0CB;
+  }
+  :root:not([data-theme="light"]) .pwa-kbd {
+    background: #232C26;
+    border-color: #3A473D;
+    color: #E6EDE7;
+  }
+  :root:not([data-theme="light"]) .pwa-modal-note {
+    background: #232C26;
+    border-color: #2E3931;
+    color: #B4C0B7;
+  }
+  :root:not([data-theme="light"]) .pwa-modal-ok { background: #46C474; color: #0E1A12; }
+}
+
+/* ── 인쇄에는 나오지 않음 ──────────────────────────────────────────────── */
+@media print {
+  .install-bar, .pwa-modal, .pwa-toast { display: none !important; }
+}
