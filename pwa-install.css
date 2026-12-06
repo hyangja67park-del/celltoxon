@@ -317,11 +317,6 @@ body.pwa-modal-open { overflow: hidden; }
 }
 .pwa-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* ── 설치된 앱으로 열었을 때: 위쪽 여백만 살짝 ─────────────────────────── */
-@media (display-mode: standalone) {
-  body { padding-top: env(safe-area-inset-top, 0px); }
-}
-
 /* ── 어두운 화면(다크 모드) ────────────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pwa-modal-card {
